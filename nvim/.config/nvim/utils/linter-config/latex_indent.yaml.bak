@@ -1,0 +1,115 @@
+# default value of indentation
+defaultIndent: "  "
+
+specialBeginEnd:
+  - name: inlineMath
+    lookForThis: 0 # 0/1, default 1
+
+# if you have indent rules for particular code blocks
+# then you can populate them in indentRules; for example, you might just want
+# to use a space " " or maybe a double tab "\t\t"
+indentRules:
+  chapter: ""
+  section: ""
+  item: "  "
+
+# modifyLineBreaks will only be searched if the -m switch is active
+modifyLineBreaks:
+  preserveBlankLines: 1 # 0/1
+  condenseMultipleBlankLinesInto: 1 # 0/1
+  # one sentence per line options
+  oneSentencePerLine:
+    manipulateSentences: 1 # 0/1
+    removeSentenceLineBreaks: 1 # 0/1
+    multipleSpacesToSingle: 1 # 0/1
+    textWrapSentences: 1 # 1 disables main textWrap
+    sentenceIndent: "  "
+    sentencesFollow:
+      par: 1 # 0/1
+      blankLine: 1 # 0/1
+      fullStop: 0 # 0/1
+      exclamationMark: 1 # 0/1
+      questionMark: 1 # 0/1
+      rightBrace: 0 # 0/1
+      commentOnPreviousLine: 1 # 0/1
+      # other: 0                          # regex
+      other: |-
+        (?x)
+        (?: \.
+          (?!\h*[a-z])
+        )
+    sentencesBeginWith:
+      A-Z: 1 # 0/1
+      a-z: 0 # 0/1
+      # other: ""                          # regex
+      other: |-
+        (?x)
+        \\item(?:\h|\[)
+        |
+        (?<!\}\h)[a-z]
+    sentencesEndWith:
+      basicFullStop: 0 # 0/1
+      betterFullStop: 1 # 0/1
+      exclamationMark: 1 # 0/1
+      questionMark: 1 # 0/1
+      other: |-
+        (?x)
+        ;(?![^()]*\))
+        |
+        (?!(?<=\d):(?=\d))
+        :(?![^{}\r\n]*\})
+        |
+        (?!(?<=\b[A-Za-z0-9-]{1,30})|(?<=\.)|(?<=\$)),
+    sentencesDoNOTcontain:
+      other: '\\begin|\$\$'
+  # text wrap options
+  textWrapOptions:
+    columns: 80
+    multipleSpacesToSingle: 1
+    removeBlockLineBreaks: 1
+    when: before # before/after
+    comments:
+      wrap: 0 # 0/1
+      inheritLeadingSpace: 0 # 0/1
+    blocksFollow:
+      headings: 1 # 0/1
+      commentOnPreviousLine: 1 # 0/1
+      par: 1 # 0/1
+      blankLine: 1 # 0/1
+      verbatim: 1 # 0/1
+      other: \\\]|\\item(?:\h|\[) # regex
+    blocksBeginWith:
+      A-Z: 1 # 0/1
+      a-z: 1 # 0/1
+      0-9: 0 # 0/1
+      other: 0 # regex
+    blocksEndBefore:
+      commentOnOwnLine: 1 # 0/1
+      verbatim: 1 # 0/1
+      other: \\begin\{|\\\[|\\end\{ # regex
+    huge: overflow # forbid mid-word line breaks
+    separator: ""
+
+  # poly-switches below here
+  #  -1: remove
+  #   0: off
+  #   1: add line break
+  #   2: comment and add line break
+  #   3: add blank line
+  #   4: add blank line
+
+  environments:
+    BeginStartsOnOwnLine: 3 # -1,0,1,2,3,4
+    BodyStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    EndStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    tblr:
+      DBSFinishesWithLineBreak: 1
+  specialBeginEnd:
+    SpecialEndStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    SpecialBodyStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    SpecialEndFinishesWithLineBreak: 3 # -1,0,1,2,3,4
+
+# fineTuning: tweak the internal pattern central to latexindent.pl
+fineTuning:
+  lookForAlignDelimsDefaults:
+    multiColumnGrouping: 1

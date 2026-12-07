@@ -1,0 +1,1 @@
+/Users/sichangtu/.config/herdr/plugins/github/vim-herdr-navigation-a8bf42123d81/editor/nvim.lua

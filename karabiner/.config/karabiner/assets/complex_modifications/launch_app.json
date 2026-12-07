@@ -1,0 +1,119 @@
+{
+  "title": "Launch Apps",
+  "rules": [
+    {
+      "description": "App Launcher",
+      "description_notes": [
+        "Launch apps using r_shift Launch",
+        "e.g.: r_s + b -> Firefox"
+      ],
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "b",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [{ "shell_command": "open -a 'Firefox.app'", "repeat": false }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "o",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [{ "shell_command": "open -a 'Obsidian.app'", "repeat": false }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/usr/bin/osascript -e 'tell application \"Finder\"' -e 'make new Finder window to (POSIX file \"/Users/sichangtu\")' -e 'activate' -e 'end tell'",
+              "repeat": false
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [{ "shell_command": "open -na 'Ghostty.app'", "repeat": false }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "n",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -na 'Ghostty.app' --args --title=nvim -e zsh -lic 'exec nvim'",
+              "repeat": false
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "t",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -na 'Ghostty.app' --args --title=herdr -e zsh -lic 'herdr'",
+              "repeat": false
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "e",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -g 'raycast://extensions/raycast/script-commands/proton-mail'",
+              "repeat": false
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "m",
+            "modifiers": {
+              "mandatory": ["right_control", "right_option", "right_command"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -g 'raycast://extensions/raycast/script-commands/music'",
+              "repeat": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

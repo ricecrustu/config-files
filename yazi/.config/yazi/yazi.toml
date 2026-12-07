@@ -1,0 +1,25 @@
+# A TOML linter such as https://github.com/tombi-toml/tombi can use this schema to validate your config.
+# If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
+
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[mgr]
+linemode = "none"
+show_hidden = true
+
+[preview]
+wrap = "yes"
+
+[opener]
+edit = [{ run = "nvim %s", desc = "NeoVim", for = "unix", block = true }]
+
+open = [
+  { run = "xdg-open %s1", desc = "Open", for = "linux", orphan = true },
+  { run = "open %s", desc = "Open", for = "macos", orphan = true },
+]
+
+[open]
+prepend_rules = [
+  # Multiple openers for a single rule
+  { url = "*.html", use = ["edit", "open"] },
+]

@@ -1,0 +1,4 @@
+name = "Workspace Layout"
+description = "Apply configed workspace layout"
+type = "command"
+command = "herdr plugin action invoke herdr-spreader.apply"

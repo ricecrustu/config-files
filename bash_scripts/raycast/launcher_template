@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Required parameters:
+# @raycast.schemaVersion 1
+# @raycast.title [FIX]
+# @raycast.mode silent
+
+# Optional parameters:
+# @raycast.icon [FIX]
+# @raycast.packageName Custom Launcher
+# @raycast.description [FIX]Open ... and move to ...
+
+# Documentation:
+# @raycast.author Tuuuuu
+# @raycast.authorURL https://raycast.com/Tuuuuu
+
+set -euo pipefail
+
+source "./launcher.sh"
+
+# ────────────────────────── script variables ──────────────────────────
+opener="/usr/bin/open"
+ctl="/opt/homebrew/bin/omniwmctl"
+jq="/opt/homebrew/bin/jq"
+bundle_id="[FIX]"
+slot=[FIX]
+
+# ──────────────────────────── window size ─────────────────────────────
+# Width: 50% of available width, constrained to 800–1280, MAX=0 to disable MAX size.
+WIN_WIDTH_RATIO=50
+WIN_MIN_WIDTH=800
+WIN_MAX_WIDTH=1200
+# Height: 60% of available height, constrained to 600–1000, MAX=0 to disable MAX size.
+WIN_HEIGHT_RATIO=70
+WIN_MIN_HEIGHT=600
+WIN_MAX_HEIGHT=1000
+
+declare -i WIN_WIDTH
+declare -i WIN_HEIGHT
+source "../calculate_win_size.sh"
+calculate_win_size
+
+# or with fixed sizes
+# declare -i WIN_WIDTH
+# declare -i WIN_HEIGHT
+
+# ─────────────────────── run launcher function ────────────────────────
+launch_app "[FIX]" >/dev/null
+# NOTE: remember to chmod +x this script

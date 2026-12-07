@@ -1,0 +1,122 @@
+# default value of indentation
+defaultIndent: "  "
+
+specialBeginEnd:
+  - name: inlineMath
+    lookForThis: 0 # 0/1, default 1
+
+# if you have indent rules for particular code blocks
+# then you can populate them in indentRules; for example, you might just want
+# to use a space " " or maybe a double tab "\t\t"
+indentRules:
+  chapter: ""
+  section: ""
+  item: "  "
+
+# modifyLineBreaks will only be searched if the -m switch is active
+modifyLineBreaks:
+  preserveBlankLines: 1 # 0/1
+  condenseMultipleBlankLinesInto: 1 # 0/1
+  # one sentence per line options
+  oneSentencePerLine:
+    manipulateSentences: 1 # 0/1
+    removeSentenceLineBreaks: 1 # 0/1
+    multipleSpacesToSingle: 1 # 0/1
+    textWrapSentences: 1 # 1 disables main textWrap
+    sentenceIndent: "  "
+    sentencesEndWith:
+      basicFullStop: 0 # 0/1
+      betterFullStop: 1 # 0/1
+      exclamationMark: 1 # 0/1
+      questionMark: 1 # 0/1
+      other: 0 # regex
+    sentencesDoNOTcontain:
+      other: '\\begin|\\end|&|\\\\'
+  textWrapOptions:
+    columns: 78
+    when: before
+    comments:
+      wrap: 0 # 0/1
+      inheritLeadingSpace: 0 # 0/1
+    blocksFollow:
+      headings: 1 # 0/1
+      commentOnPreviousLine: 1 # 0/1
+      par: 1 # 0/1
+      blankLine: 1 # 0/1
+      verbatim: 1 # 0/1
+      other: \\\]|\\item(?:\h|\[) # regex
+    blocksBeginWith:
+      A-Z: 1 # 0/1
+      a-z: 1 # 0/1
+      0-9: 0 # 0/1
+      other: 0 # regex
+    blocksEndBefore:
+      commentOnOwnLine: 1 # 0/1
+      verbatim: 1 # 0/1
+      other: \\begin\{|\\\[|\\end\{ # regex
+    huge: overflow # forbid mid-word line breaks
+    separator: ""
+
+  environments:
+    BeginStartsOnOwnLine: 3 # -1,0,1,2,3,4
+    BodyStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    EndStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    tblr:
+      DBSFinishesWithLineBreak: 1
+  specialBeginEnd:
+    SpecialEndStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    SpecialBodyStartsOnOwnLine: 1 # -1,0,1,2,3,4
+    SpecialEndFinishesWithLineBreak: 3 # -1,0,1,2,3,4
+
+# fineTuning: tweak the internal pattern central to latexindent.pl
+fineTuning:
+  lookForAlignDelimsDefaults:
+    multiColumnGrouping: 1
+
+replacements:
+  - amalgamate: 0
+
+    # Split an inline numbered item only when it has more than two words.
+  - substitution: |-
+      s!
+        ([:;,]|\band)                 # separator before the item
+        (?:\h|\R)+                    # existing spaces or line breaks
+        (?=
+          \([1-9]\d*\)\h+             # item marker: (1), (2), ...
+          (?:
+            (?!\([1-9]\d*\)(?=\h))    # do not count the next item marker
+            \S+
+            (?:\h|\R)+
+          ){2}                        # first two words
+          (?!\([1-9]\d*\)(?=\h))
+          \S+                         # third word: item is now long
+        )
+      !$1\n  !gx
+    when: after
+
+  # Put the first inline item after the introductory colon.
+  - substitution: |-
+      s!
+        (:)
+        (?:\h|\R)+
+        (?=\h*\(1\)\h)
+      !$1\n  !gx
+    when: after
+
+    # Put subsequent numbered items after "... and".
+  - substitution: |-
+      s!
+        (\band)
+        (?:\h|\R)+
+        (?=\h*\([2-9]\d*\)\h)
+      !$1\n  !gx
+    when: after
+
+    # Keep the closing TeX quotes attached to a short quoted phrase.
+  - substitution: |-
+      s!
+        (``(?:(?!''|\R).){1,40}[.!?])
+        \h*\R\h*
+        ('')
+      !$1$2!gx
+    when: after

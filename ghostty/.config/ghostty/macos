@@ -1,0 +1,6 @@
+font-size = 18
+macos-titlebar-style = hidden
+window-save-state = never
+
+# ───────────────────────── MacOS keybindings ──────────────────────────
+keybind = super+w=close_window

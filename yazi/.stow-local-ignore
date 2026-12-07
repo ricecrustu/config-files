@@ -1,0 +1,4 @@
+\.config/yazi/flavors
+\.config/yazi/flavors/.*
+\.config/yazi/plugins
+\.config/yazi/plugins/.*

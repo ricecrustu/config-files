@@ -1,0 +1,12 @@
+name = "general"  # workspace name
+description = "General workspace"
+working_dir = "~/"
+
+[[tabs]]
+name = "zsh"
+
+[[tabs]]
+name = "files"
+
+[[tabs]]
+name = "codex"

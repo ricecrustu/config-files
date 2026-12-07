@@ -1,0 +1,12 @@
+name = "dotfiles"  # workspace name
+description = "dotfiles workspace"
+working_dir = "~/dotfiles/"
+
+[[tabs]]
+name = "editor"
+
+[[tabs.panes]]
+
+[[tabs.panes]]
+split = "right"
+ratio = 0.67
